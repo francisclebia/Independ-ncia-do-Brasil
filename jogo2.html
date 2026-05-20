@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo CAA - Independência do Brasil</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f1f5f9;
+      padding:20px;
+      text-align:center;
+    }
+
+    h1{
+      margin-bottom:15px;
+      color:#1d3557;
+    }
+
+    .topo{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    .info{
+      background:white;
+      padding:10px 20px;
+      border-radius:12px;
+      font-weight:bold;
+      box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .lado{
+      background:white;
+      padding:20px;
+      border-radius:20px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    h2{
+      margin-bottom:15px;
+      color:#264653;
+    }
+
+    .imagens{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:15px;
+    }
+
+    .item-img{
+      border:4px solid #3a86ff;
+      border-radius:16px;
+      padding:10px;
+      background:#fff;
+      cursor:grab;
+      transition:0.2s;
+    }
+
+    .item-img:hover{
+      transform:scale(1.03);
+    }
+
+    .item-img img{
+      width:100%;
+      max-width:120px;
+      height:120px;
+      object-fit:contain;
+    }
+
+    .drop-area{
+      border:4px dashed #adb5bd;
+      border-radius:16px;
+      padding:18px;
+      min-height:110px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:15px;
+      background:#f8f9fa;
+      transition:0.2s;
+      font-size:20px;
+      font-weight:bold;
+    }
+
+    .drop-area.correto{
+      background:#d8f3dc;
+      border-color:#2d6a4f;
+    }
+
+    .drop-area.errado{
+      background:#ffccd5;
+      border-color:#d90429;
+    }
+
+    .botoes{
+      margin-top:25px;
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    button, a{
+      padding:14px 22px;
+      border:none;
+      border-radius:12px;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      text-decoration:none;
+      color:white;
+      transition:0.2s;
+    }
+
+    .btn{
+      background:#1d3557;
+    }
+
+    .btn:hover{
+      background:#457b9d;
+    }
+
+    .btn-index{
+      background:#2a9d8f;
+    }
+
+    .btn-index:hover{
+      background:#21867a;
+    }
+
+    @media(max-width:900px){
+      .container{
+        grid-template-columns:1fr;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<h1>Jogo CAA - Independência do Brasil</h1>
+
+<div class="topo">
+  <div class="info">Pontuação: <span id="pontos">0</span></div>
+  <div class="info">Rodada: <span id="rodada">1</span></div>
+</div>
+
+<div class="container">
+
+  <div class="lado">
+    <h2>Arraste as imagens</h2>
+
+    <div class="imagens" id="imagens"></div>
+  </div>
+
+  <div class="lado">
+    <h2>Solte na legenda correta</h2>
+
+    <div id="areas"></div>
+  </div>
+
+</div>
+
+<div class="botoes">
+  <button class="btn" onclick="novaRodada()">Nova Rodada</button>
+
+  <a href="index.html" class="btn-index">
+    Voltar ao Index
+  </a>
+</div>
+
+<script>
+
+const dados = [
+
+  {img:'img (1).png', nome:'Dom Pedro I'},
+  {img:'img (2).png', nome:'Cavaleiro'},
+  {img:'img (3).png', nome:'Pena'},
+  {img:'img (4).png', nome:'Carta'},
+  {img:'img (5).png', nome:'Imperatriz'},
+  {img:'img (6).png', nome:'Navio'},
+  {img:'img (7).png', nome:'Laço'},
+  {img:'img (8).png', nome:'Bandeira'},
+  {img:'img (9).png', nome:'Canhão'},
+  {img:'img (10).png', nome:'Igreja'},
+  {img:'img (11).png', nome:'Brasil'},
+  {img:'img (12).png', nome:'Barco'},
+  {img:'img (13).png', nome:'Tocha'},
+  {img:'img (14).png', nome:'Povo'},
+  {img:'img (15).png', nome:'Acordo'},
+  {img:'img (16).png', nome:'Luneta'},
+  {img:'img (17).png', nome:'Soldado'},
+  {img:'img (18).png', nome:'Pergaminho'},
+  {img:'img (19).png', nome:'Tinta'},
+  {img:'img (20).png', nome:'Casa'},
+  {img:'img (21).png', nome:'Fogueira'},
+  {img:'img (22).png', nome:'Cana'},
+  {img:'img (23).png', nome:'Chimarrão'},
+  {img:'img (24).png', nome:'Espada'},
+  {img:'img (25).png', nome:'Árvore'}
+
+];
+
+let pontos = 0;
+let rodada = 1;
+
+function falar(texto){
+
+  const fala = new SpeechSynthesisUtterance(texto);
+
+  fala.lang = 'pt-BR';
+  fala.rate = 0.9;
+
+  speechSynthesis.speak(fala);
+}
+
+function embaralhar(array){
+
+  return array.sort(() => Math.random() - 0.5);
+
+}
+
+function novaRodada(){
+
+  const imagensDiv = document.getElementById('imagens');
+  const areasDiv = document.getElementById('areas');
+
+  imagensDiv.innerHTML = '';
+  areasDiv.innerHTML = '';
+
+  const selecionados = embaralhar([...dados]).slice(0,8);
+
+  const nomes = embaralhar([...selecionados]);
+
+  selecionados.forEach((item, index)=>{
+
+    const div = document.createElement('div');
+
+    div.className = 'item-img';
+
+    div.draggable = true;
+
+    div.id = 'drag'+index;
+
+    div.dataset.nome = item.nome;
+
+    div.innerHTML = `
+      <img src="${item.img}" alt="${item.nome}">
+    `;
+
+    div.addEventListener('dragstart', drag);
+
+    div.addEventListener('click', ()=>{
+
+      falar(item.nome);
+
+    });
+
+    imagensDiv.appendChild(div);
+
+  });
+
+  nomes.forEach(item=>{
+
+    const area = document.createElement('div');
+
+    area.className = 'drop-area';
+
+    area.dataset.nome = item.nome;
+
+    area.innerHTML = item.nome;
+
+    area.addEventListener('dragover', permitirDrop);
+
+    area.addEventListener('drop', drop);
+
+    area.addEventListener('click', ()=>{
+
+      falar(item.nome);
+
+    });
+
+    areasDiv.appendChild(area);
+
+  });
+
+}
+
+function drag(ev){
+
+  ev.dataTransfer.setData('text', ev.target.dataset.nome);
+
+}
+
+function permitirDrop(ev){
+
+  ev.preventDefault();
+
+}
+
+function drop(ev){
+
+  ev.preventDefault();
+
+  const nomeArrastado = ev.dataTransfer.getData('text');
+
+  const nomeCorreto = ev.target.dataset.nome;
+
+  if(nomeArrastado === nomeCorreto){
+
+    ev.target.classList.add('correto');
+
+    falar('Muito bem');
+
+    pontos++;
+
+    document.getElementById('pontos').innerText = pontos;
+
+    ev.target.innerHTML = '✔ ' + nomeCorreto;
+
+  }else{
+
+    ev.target.classList.add('errado');
+
+    falar('Tente novamente');
+
+    setTimeout(()=>{
+
+      ev.target.classList.remove('errado');
+
+    },1000);
+
+  }
+
+}
+
+novaRodada();
+
+</script>
+
+</body>
+</html>

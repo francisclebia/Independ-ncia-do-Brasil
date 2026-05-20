@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEMA</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f2f2f2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #1b4332;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    .botao {
+      background: white;
+      border: 5px solid;
+      border-radius: 18px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 190px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+    }
+
+    .botao:hover {
+      transform: scale(1.03);
+    }
+
+    .botao img {
+      width: 100%;
+      max-width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .legenda {
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      color: #222;
+    }
+
+    .extra {
+      margin-top: 25px;
+    }
+
+    .btn-index {
+      background: #1d3557;
+      color: white;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .btn-index:hover {
+      background: #457b9d;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>TEMA</h1>
+
+  <div class="grid">
+
+    <button class="botao" style="border-color:#2a9d8f" onclick="falar('Dom Pedro Primeiro')">
+      <img src="img (1).png" alt="Dom Pedro Primeiro">
+      <div class="legenda">Dom Pedro I</div>
+    </button>
+
+    <button class="botao" style="border-color:#e76f51" onclick="falar('Cavaleiro da independência')">
+      <img src="img (2).png" alt="Cavaleiro da independência">
+      <div class="legenda">Cavaleiro</div>
+    </button>
+
+    <button class="botao" style="border-color:#ffb703" onclick="falar('Pena de escrever')">
+      <img src="img (3).png" alt="Pena de escrever">
+      <div class="legenda">Pena</div>
+    </button>
+
+    <button class="botao" style="border-color:#219ebc" onclick="falar('Carta')">
+      <img src="img (4).png" alt="Carta">
+      <div class="legenda">Carta</div>
+    </button>
+
+    <button class="botao" style="border-color:#9b5de5" onclick="falar('Imperatriz')">
+      <img src="img (5).png" alt="Imperatriz">
+      <div class="legenda">Imperatriz</div>
+    </button>
+
+    <button class="botao" style="border-color:#3a86ff" onclick="falar('Navio')">
+      <img src="img (6).png" alt="Navio">
+      <div class="legenda">Navio</div>
+    </button>
+
+    <button class="botao" style="border-color:#8338ec" onclick="falar('Laço')">
+      <img src="img (7).png" alt="Laço">
+      <div class="legenda">Laço</div>
+    </button>
+
+    <button class="botao" style="border-color:#06d6a0" onclick="falar('Bandeira do Brasil')">
+      <img src="img (8).png" alt="Bandeira do Brasil">
+      <div class="legenda">Bandeira</div>
+    </button>
+
+    <button class="botao" style="border-color:#f4a261" onclick="falar('Canhão')">
+      <img src="img (9).png" alt="Canhão">
+      <div class="legenda">Canhão</div>
+    </button>
+
+    <button class="botao" style="border-color:#2ec4b6" onclick="falar('Igreja')">
+      <img src="img (10).png" alt="Igreja">
+      <div class="legenda">Igreja</div>
+    </button>
+
+    <button class="botao" style="border-color:#8ac926" onclick="falar('Mapa do Brasil')">
+      <img src="img (11).png" alt="Mapa do Brasil">
+      <div class="legenda">Brasil</div>
+    </button>
+
+    <button class="botao" style="border-color:#1982c4" onclick="falar('Barco')">
+      <img src="img (12).png" alt="Barco">
+      <div class="legenda">Barco</div>
+    </button>
+
+    <button class="botao" style="border-color:#ff595e" onclick="falar('Tocha')">
+      <img src="img (13).png" alt="Tocha">
+      <div class="legenda">Tocha</div>
+    </button>
+
+    <button class="botao" style="border-color:#6a994e" onclick="falar('Povo brasileiro')">
+      <img src="img (14).png" alt="Povo brasileiro">
+      <div class="legenda">Povo</div>
+    </button>
+
+    <button class="botao" style="border-color:#f77f00" onclick="falar('Aperto de mãos')">
+      <img src="img (15).png" alt="Aperto de mãos">
+      <div class="legenda">Acordo</div>
+    </button>
+
+    <button class="botao" style="border-color:#577590" onclick="falar('Luneta')">
+      <img src="img (16).png" alt="Luneta">
+      <div class="legenda">Luneta</div>
+    </button>
+
+    <button class="botao" style="border-color:#264653" onclick="falar('Soldado')">
+      <img src="img (17).png" alt="Soldado">
+      <div class="legenda">Soldado</div>
+    </button>
+
+    <button class="botao" style="border-color:#e9c46a" onclick="falar('Pergaminho')">
+      <img src="img (18).png" alt="Pergaminho">
+      <div class="legenda">Pergaminho</div>
+    </button>
+
+    <button class="botao" style="border-color:#4d908e" onclick="falar('Tinta')">
+      <img src="img (19).png" alt="Tinta">
+      <div class="legenda">Tinta</div>
+    </button>
+
+    <button class="botao" style="border-color:#bc6c25" onclick="falar('Casa colonial')">
+      <img src="img (20).png" alt="Casa colonial">
+      <div class="legenda">Casa</div>
+    </button>
+
+    <button class="botao" style="border-color:#d62828" onclick="falar('Fogueira')">
+      <img src="img (21).png" alt="Fogueira">
+      <div class="legenda">Fogueira</div>
+    </button>
+
+    <button class="botao" style="border-color:#55a630" onclick="falar('Cana de açúcar')">
+      <img src="img (22).png" alt="Cana de açúcar">
+      <div class="legenda">Cana</div>
+    </button>
+
+    <button class="botao" style="border-color:#7b2cbf" onclick="falar('Cuia de chimarrão')">
+      <img src="img (23).png" alt="Cuia de chimarrão">
+      <div class="legenda">Chimarrão</div>
+    </button>
+
+    <button class="botao" style="border-color:#ef476f" onclick="falar('Espada')">
+      <img src="img (24).png" alt="Espada">
+      <div class="legenda">Espada</div>
+    </button>
+
+    <button class="botao" style="border-color:#2b9348" onclick="falar('Árvore')">
+      <img src="img (25).png" alt="Árvore">
+      <div class="legenda">Árvore</div>
+    </button>
+
+  </div>
+
+  <div class="extra">
+    <a class="btn-index" href="index.html">Voltar para Index</a>
+  </div>
+
+  <script>
+    function falar(texto) {
+      const fala = new SpeechSynthesisUtterance(texto);
+      fala.lang = 'pt-BR';
+      fala.rate = 0.9;
+      speechSynthesis.speak(fala);
+    }
+  </script>
+
+</body>
+</html>
